@@ -1,105 +1,157 @@
-<h1>🚀 Разработка Системы Управления Банковскими Картами</h1>
+# Bank Cards REST API
 
-<h2>📁 Стартовая структура</h2>
-  <p>
-    Проектная структура с директориями и описательными файлами (<code>README Controller.md</code>, <code>README Service.md</code> и т.д.) уже подготовлена.<br />
-    Все реализации нужно добавлять <strong>в соответствующие директории</strong>.
-  </p>
-  <p>
-    После завершения разработки <strong>временные README-файлы нужно удалить</strong>, чтобы они не попадали в итоговую сборку.
-  </p>
-  
-<h2>📝 Описание задачи</h2>
-  <p>Разработать backend-приложение на Java (Spring Boot) для управления банковскими картами:</p>
-  <ul>
-    <li>Создание и управление картами</li>
-    <li>Просмотр карт</li>
-    <li>Переводы между своими картами</li>
-  </ul>
+Backend-приложение для управления банковскими картами.
 
-<h2>💳 Атрибуты карты</h2>
-  <ul>
-    <li>Номер карты (зашифрован, отображается маской: <code>**** **** **** 1234</code>)</li>
-    <li>Владелец</li>
-    <li>Срок действия</li>
-    <li>Статус: Активна, Заблокирована, Истек срок</li>
-    <li>Баланс</li>
-  </ul>
+## Что реализовано
 
-<h2>🧾 Требования</h2>
+- регистрация и вход по JWT;
+- роли `ADMIN` и `USER`;
+- администратор может создавать пользователей и управлять картами;
+- пользователь может смотреть свои карты, запрашивать блокировку и делать переводы между своими картами;
+- номера карт хранятся в зашифрованном виде;
+- в ответах API номер карты показывается маской;
+- есть фильтрация, пагинация, валидация и единый формат ошибок;
+- схема БД создается через Liquibase;
+- Swagger UI и файл `docs/openapi.yaml`.
 
-<h3>✅ Аутентификация и авторизация</h3>
-  <ul>
-    <li>Spring Security + JWT</li>
-    <li>Роли: <code>ADMIN</code> и <code>USER</code></li>
-  </ul>
+## Технологии
 
-<h3>✅ Возможности</h3>
-<strong>Администратор:</strong>
-  <ul>
-    <li>Создаёт, блокирует, активирует, удаляет карты</li>
-    <li>Управляет пользователями</li>
-    <li>Видит все карты</li>
-  </ul>
+- Java 17
+- Spring Boot
+- Spring Security
+- Spring Data JPA
+- PostgreSQL
+- Liquibase
+- Docker Compose
+- JUnit
 
-<strong>Пользователь:</strong>
-  <ul>
-    <li>Просматривает свои карты (поиск + пагинация)</li>
-    <li>Запрашивает блокировку карты</li>
-    <li>Делает переводы между своими картами</li>
-    <li>Смотрит баланс</li>
-  </ul>
+## Запуск
 
-<h3>✅ API</h3>
-  <ul>
-    <li>CRUD для карт</li>
-    <li>Переводы между своими картами</li>
-    <li>Фильтрация и постраничная выдача</li>
-    <li>Валидация и сообщения об ошибках</li>
-  </ul>
+Запустить PostgreSQL:
 
-<h3>✅ Безопасность</h3>
-  <ul>
-    <li>Шифрование данных</li>
-    <li>Ролевой доступ</li>
-    <li>Маскирование номеров карт</li>
-  </ul>
+```bash
+docker compose up -d
+```
 
-<h3>✅ Работа с БД</h3>
-  <ul>
-    <li>PostgreSQL или MySQL</li>
-    <li>Миграции через Liquibase (<code>src/main/resources/db/migration</code>)</li>
-  </ul>
+Запустить приложение:
 
-<h3>✅ Документация</h3>
-  <ul>
-    <li>Swagger UI / OpenAPI — <code>docs/openapi.yaml</code></li>
-    <li><code>README.md</code> с инструкцией запуска</li>
-  </ul>
+```bash
+mvn spring-boot:run
+```
 
-<h3>✅ Развёртывание и тестирование</h3>
-  <ul>
-    <li>Docker Compose для dev-среды</li>
-    <li>Liquibase миграции</li>
-    <li>Юнит-тесты ключевой бизнес-логики</li>
-  </ul>
+Приложение будет доступно по адресу:
 
-<h2>📊 Оценка</h2>
-  <ul>
-    <li>Соответствие требованиям</li>
-    <li>Чистота архитектуры и кода</li>
-    <li>Безопасность</li>
-    <li>Обработка ошибок</li>
-    <li>Покрытие тестами</li>
-    <li>ООП и уровни абстракции</li>
-  </ul>
+```text
+http://localhost:8080
+```
 
-<h2>💡 Технологии</h2>
-  <p>
-    Java 17+, Spring Boot, Spring Security, Spring Data JPA, PostgreSQL/MySQL, Liquibase, Docker, JWT, Swagger (OpenAPI)
-  </p>
+Swagger UI:
 
-<h2> 📤 Формат сдачи</h2>
-<p>
-Весь код и изменения принимаются только через git-репозиторий с открытым доступом к проекту. Отправка файлов в любом виде не принимается.
-  </p>
+```text
+http://localhost:8080/swagger-ui.html
+```
+
+## Настройки
+
+Для локального запуска значения уже указаны в `src/main/resources/application.yml`.
+
+Основные переменные окружения:
+
+```bash
+DB_URL=jdbc:postgresql://localhost:5432/bank_cards
+DB_USERNAME=bank_user
+DB_PASSWORD=bank_password
+JWT_SECRET=change-this-secret-to-a-long-random-value
+CARD_ENCRYPTION_SECRET=change-this-secret-to-a-long-random-value
+```
+
+## Первый администратор
+
+Если в базе еще нет пользователей, первая регистрация создаст пользователя с ролью `ADMIN`.
+
+```bash
+curl -X POST http://localhost:8080/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"username":"admin","password":"password123"}'
+```
+
+В ответе придет токен. Его нужно передавать в заголовке:
+
+```text
+Authorization: Bearer <token>
+```
+
+Следующие регистрации создают обычных пользователей с ролью `USER`.
+
+## Основные запросы
+
+Вход:
+
+```bash
+curl -X POST http://localhost:8080/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"admin","password":"password123"}'
+```
+
+Создать пользователя:
+
+```bash
+curl -X POST http://localhost:8080/api/admin/users \
+  -H "Authorization: Bearer <admin-token>" \
+  -H "Content-Type: application/json" \
+  -d '{"username":"user1","password":"password123","role":"USER"}'
+```
+
+Создать карту:
+
+```bash
+curl -X POST http://localhost:8080/api/admin/cards \
+  -H "Authorization: Bearer <admin-token>" \
+  -H "Content-Type: application/json" \
+  -d '{"userId":2,"cardNumber":"1234567812345678","owner":"IVAN IVANOV","expirationDate":"2030-12-31","balance":1000.00}'
+```
+
+Получить карты с фильтрацией:
+
+```bash
+curl -H "Authorization: Bearer <admin-token>" \
+  "http://localhost:8080/api/admin/cards?search=5678&status=ACTIVE&page=0&size=20"
+```
+
+Получить свои карты:
+
+```bash
+curl -H "Authorization: Bearer <user-token>" \
+  "http://localhost:8080/api/users/me/cards?page=0&size=20"
+```
+
+Запросить блокировку своей карты:
+
+```bash
+curl -X POST http://localhost:8080/api/users/me/cards/1/block-request \
+  -H "Authorization: Bearer <user-token>"
+```
+
+Перевод между своими картами:
+
+```bash
+curl -X POST http://localhost:8080/api/users/me/transfers \
+  -H "Authorization: Bearer <user-token>" \
+  -H "Content-Type: application/json" \
+  -d '{"fromCardId":1,"toCardId":2,"amount":100.00}'
+```
+
+## Тесты
+
+```bash
+mvn test
+```
+
+## Формат ошибки
+
+```json
+{
+  "status": 400,
+  "message": "Username already exists"
+}
+```
